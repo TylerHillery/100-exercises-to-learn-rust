@@ -13,6 +13,34 @@
 // You don't have to though: it's perfectly okay to write three separate
 // implementations manually. Venture further only if you're curious.
 
+pub trait Power<Exp = Self> {
+    type Result;
+
+    fn power(&self, exp: Exp) -> Self::Result;
+}
+
+impl Power for u32 {
+    type Result = u32;
+    fn power(&self, pow: u32) -> Self::Result {
+        self.pow(pow)
+    }
+}
+
+impl Power<&u32> for u32 {
+    type Result = u32;
+    fn power(&self, pow: &u32) -> Self::Result {
+        self.pow(*pow)
+    }
+}
+
+impl Power<u16> for u32 {
+    type Result = u32;
+    fn power(&self, pow: u16) -> Self::Result {
+        self.pow(pow.into())
+    }
+}
+
+
 #[cfg(test)]
 mod tests {
     use super::Power;
